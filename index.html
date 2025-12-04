@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+   kkoi lj hisulk mxjuy l st loi z
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>AI Study Buddy - Formula Master 🚀</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="icon" href="STUDY BUDDY LOGO .png" />
+</head>
+<body>
+  <nav class="nav">
+    <div class="nav-content">
+      <div class="logo">🤖 AI Study Buddy</div>
+      <div class="nav-right">
+        <button id="themeToggle" class="theme-btn" aria-label="Toggle theme">🌙</button>
+        <ul class="nav-links" id="navLinks">
+          <li><a href="#" data-page="dashboard" class="active">🏠 Home</a></li>
+          <li><a href="#" data-page="ai-helper">💡 AI Formula Helper</a></li>
+          <li><a href="#" data-page="progress">📊 Progress</a></li>
+          <li><a href="#" id="logoutBtn">🚪 Logout</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container">
+
+    <!-- DASHBOARD -->
+    <div id="dashboard" class="page">
+      <div class="card">
+        <h2>🎯 Create Your Study Plan</h2>
+        <div class="form-group">
+          <label>Add Subjects (comma separated)</label>
+          <input type="text" id="subjects" placeholder="Maths-1, Physics, C++" value="Maths-1, Physics, C++" />
+        </div>
+        <div class="form-group">
+          <label>Exam Date</label>
+          <input type="date" id="examDate" />
+        </div>
+        <div class="form-group">
+          <label>Daily Study Hours</label>
+          <select id="dailyHours">
+            <option value="2">2 hours</option>
+            <option value="3" selected>3 hours</option>
+            <option value="4">4 hours</option>
+            <option value="6">6 hours</option>
+          </select>
+        </div>
+        <button class="btn" id="generatePlanBtn">🚀 GENERATE PLAN</button>
+      </div>
+
+      <div class="demo-plans">
+        <div class="demo-card" data-demo="btech">
+          <h3>🎓 B.Tech Sem 1</h3>
+          <p>Maths, Physics, C++</p>
+        </div>
+        <div class="demo-card" data-demo="backlog">
+          <h3>📚 Backlog Clear</h3>
+          <p>Mechanics only</p>
+        </div>
+        <div class="demo-card" data-demo="final">
+          <h3>💻 Final Year</h3>
+          <p>DSA, OS, Networks</p>
+        </div>
+      </div>
+
+      <div id="planResult" class="card" style="display:none;">
+        <h2>📅 Your Study Plan</h2>
+        <div id="planTable"></div>
+      </div>
+    </div>
+
+    <!-- AI HELPER -->
+    <div id="ai-helper" class="page" style="display:none;">
+      <div class="card">
+        <h2>🧮 AI Formula Master</h2>
+        <p class="text-muted mb-4">Type topic → Get instant formulas + explanation!</p>
+        <div class="form-group">
+          <label>📚 Topic/Command</label>
+          <input type="text" id="topicName" placeholder="integration, force system, chemistry mole" value="integration" />
+        </div>
+        <div class="form-group">
+          <label>Days Available</label>
+          <select id="aiDays">
+            <option value="3">3 days</option>
+            <option value="5">5 days</option>
+            <option value="7">7 days</option>
+          </select>
+        </div>
+        <button class="btn btn-success" id="generateAIBtn">✨ GET FORMULAS & PLAN</button>
+      </div>
+
+      <div id="aiResult" class="card" style="display:none;">
+        <h2>🎯 AI Generated Response</h2>
+        <div id="aiContent"></div>
+
+        <div id="videoEmbedContainer" style="margin-top:12px; display:none;">
+          <div class="embed-wrapper" id="embedWrapper"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>⚡ Quick Formulas (Click Me!)</h3>
+        <div class="quick-buttons">
+          <button class="quick-btn" data-topic="integration">📈 Integration</button>
+          <button class="quick-btn" data-topic="force system">⚖️ Force System</button>
+          <button class="quick-btn" data-topic="chemistry mole">🧪 Mole Concept</button>
+          <button class="quick-btn" data-topic="newton laws">🍎 Newton Laws</button>
+          <button class="quick-btn" data-topic="binary search">🔍 Binary Search</button>
+          <button class="quick-btn" data-topic="differentiation">📊 Differentiation</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- PROGRESS -->
+    <div id="progress" class="page" style="display:none;">
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-number" id="streak">0</div>
+          <div>Day Streak 🔥</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number" id="totalTasks">0</div>
+          <div>Total Tasks</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number" id="completedTasks">0</div>
+          <div>Completed</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number" id="progressPercent">0%</div>
+          <div>Progress</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>✅ Today's Checklist</h2>
+        <div id="checklist">
+          <div class="checklist-item">
+            <input type="checkbox" id="task1" data-task="task1" />
+            <label for="task1">📐 Maths-1: Vectors (2hrs)</label>
+          </div>
+          <div class="checklist-item">
+            <input type="checkbox" id="task2" data-task="task2" />
+            <label for="task2">⚛️ Physics: Kinematics (1hr)</label>
+          </div>
+          <div class="checklist-item">
+            <input type="checkbox" id="task3" data-task="task3" />
+            <label for="task3">💻 C++: Loops (1hr)</label>
+          </div>
+        </div>
+        <div class="progress-bar">
+          <div class="progress-fill" id="progressFill" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>📚 Quiz Marks</h3>
+        <div id="marksContainer">
+          <!-- Filled by JS -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <p>🎉 WEB WIZARDS | 2025</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
